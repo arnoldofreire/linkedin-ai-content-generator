@@ -1,0 +1,14 @@
+Utilizar Inteligência Artificial nas áreas Contábil, Fiscal e de Desenvolvimento exige mais do que escrever bons prompts - exige entender riscos, governança e limites técnicos.
+
+Nos meus estudos sobre Grandes Modelos de Linguagem (LLMs), consolidei 4 pilares fundamentais:
+
+1. Qualidade e Viés de Dados: Modelos aprendem padrões estatísticos; bases enviesadas geram erros. Em rotinas fiscais e tributárias, a curadoria de dados não é opcional.
+2. Alucinações e Privacidade: LLMs podem gerar desinformação com alta confiança e expor dados sensíveis. Governança, arquitetura segura e validação de saída são indispensáveis.
+3. Custo Computacional e Energia: Treinar modelos massivos exige infraestrutura pesada (GPUs/TPUs) e alto consumo energético. Nem todo problema corporativo exige o maior modelo do mercado.
+4. Eficiência e Arquitetura: Uso de modelos compactos e otimizados (quantização e destilação) com menor custo. Integração de IA leve a backends robustos em Java e Spring Boot.
+
+Dominar a tecnologia significa extrair produtividade com segurança da informação e viabilidade técnica.
+
+Na sua área de atuação, qual desses desafios mais preocupa hoje?
+
+#InteligenciaArtificial #LLM #Java #SpringBoot #ContabilidadeDigital #GestaoFiscal #GovernancaDeDados
