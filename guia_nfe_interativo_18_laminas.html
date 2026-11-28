@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NF-e e DANFE na Reforma Tributária — Guia Interativo (18 Lâminas)</title>
+<style>
+  :root { --bg:#090d16; --sidebar:#0f172a; --card:#111827; --border:#1e293b; --accent:#38bdf8; --accent-dark:#0284c7; --text:#f3f4f6; --muted:#94a3b8; --success:#10b981; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { background:var(--bg); color:var(--text); display:flex; flex-direction:column; height:100vh; overflow:hidden; }
+  header { background:#0f172a; border-bottom:1px solid var(--border); padding:12px 24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+  .brand h1 { font-size:16px; color:#fff; } .brand span { font-size:12px; color:var(--accent); }
+  .audio-bar { display:flex; align-items:center; gap:6px; background:#1e293b; padding:6px 12px; border-radius:999px; border:1px solid #334155; }
+  button { background:#1f2937; color:#fff; border:1px solid #374151; padding:7px 12px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  button.primary { background:var(--accent-dark); border-color:var(--accent); color:#fff; }
+  .progress-wrap { width:100%; height:4px; background:#1f2937; } .progress-fill { height:100%; background:var(--accent); width:0%; transition:width 0.3s; }
+  .layout { display:flex; flex:1; overflow:hidden; }
+  aside { width:260px; background:var(--sidebar); border-right:1px solid var(--border); overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:4px; }
+  .nav-item { text-align:left; background:transparent; border:1px solid transparent; padding:8px 10px; border-radius:6px; color:var(--muted); font-size:12px; }
+  .nav-item.active { background:rgba(56,189,248,0.15); border-color:rgba(56,189,248,0.4); color:var(--accent); font-weight:700; }
+  main { flex:1; overflow-y:auto; padding:24px; display:flex; flex-direction:column; align-items:center; }
+  .slide-card { max-width:960px; width:100%; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:32px; display:flex; flex-direction:column; justify-content:space-between; min-height:480px; }
+  .tag { display:inline-block; background:rgba(56,189,248,0.12); color:var(--accent); border:1px solid rgba(56,189,248,0.4); padding:4px 12px; border-radius:20px; font-size:11px; font-weight:700; margin-bottom:12px; width:fit-content; }
+  h2 { font-size:24px; margin-bottom:14px; color:#fff; } p { font-size:15px; line-height:1.55; color:#d1d5db; margin-bottom:12px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:10px; }
+  .box { background:#0f172a; border:1px solid #1e293b; border-left:4px solid var(--accent); padding:14px; border-radius:10px; }
+  .box h3 { font-size:15px; color:var(--accent); margin-bottom:6px; } .box p { font-size:14px; margin-bottom:0; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:13px; } th,td { border:1px solid #1f2937; padding:8px 10px; text-align:left; } th { background:#0f172a; color:var(--accent); }
+  .tabs { display:flex; gap:10px; margin-bottom:14px; } .tab-btn.active { background:var(--accent); color:#0f172a; }
+  .check-item { display:flex; align-items:center; gap:10px; padding:8px 10px; background:#0f172a; border-radius:8px; margin-bottom:6px; cursor:pointer; border:1px solid #1e293b; font-size:13px; }
+  .nav-footer { max-width:960px; width:100%; display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+  .author-bar { margin-top:20px; padding-top:12px; border-top:1px solid #1f2937; display:flex; flex-wrap:wrap; justify-content:space-between; font-size:12px; color:var(--muted); }
+  @media(max-width:768px){ aside{display:none;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><h1>NF-e e DANFE na Reforma Tributária</h1><span>Guia Fiscal, Financeiro e Contábil · 18 Lâminas Interativas</span></div>
+  <div class="audio-bar">
+    <button class="primary" onclick="lerSlide()">🔊 Ouvir Lâmina</button>
+    <button onclick="pausarRetomar()">⏯️ Pausar/Retomar</button>
+    <button onclick="pararAudio()">⏹️ Parar</button>
+    <button id="btnVel" onclick="alternarVelocidade()">⚡ 1.0x</button>
+  </div>
+</header>
+<div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+<div class="layout">
+  <aside id="menuLateral"></aside>
+  <main>
+    <div class="slide-card">
+      <div id="slideContainer"></div>
+      <div class="author-bar"><span><strong>Arnoldo dos Santos Freire</strong> · Analista Contábil e Fiscal · CRC017436/O-8</span><span>(92) 99238-2685 · arnoldofreire@gmail.com</span></div>
+    </div>
+    <div class="nav-footer">
+      <button onclick="mudarSlide(-1)">⬅️ Anterior</button>
+      <span id="contador" style="font-weight:700;color:var(--accent);">1 / 18</span>
+      <button class="primary" onclick="mudarSlide(1)">Próximo ➡️</button>
+    </div>
+  </main>
+</div><script>
+let slideAtual=0, velocidade=1.0, regimeSelecionado='regular', checklistState=new Array(10).fill(false);
+const checklistItens=[
+  "XML autorizado armazenado e DANFE correspondente conferido.",
+  "NCM, CEST, CFOP, CST/CSOSN e cClassTrib revisados.",
+  "Cadastro de clientes, fornecedores e produtos atualizado.",
+  "Notas canceladas, devoluções, cartas de correção e eventos conciliados.",
+  "Entradas e saídas confrontadas com livros e escriturações digitais.",
+  "Créditos fiscais validados por fundamento legal e documentação.",
+  "IBS e CBS conferidos conforme leiaute, tabelas e regras vigentes.",
+  "Contas a receber conciliadas com adquirentes, bancos e split payment.",
+  "Tributos a recolher e a recuperar conciliados com razão contábil.",
+  "Estoques, CMV, receita, deduções e provisões revisados."
+];
+const slides=[
+  {menu:"01 · Capa e Visão Geral",tag:"ARTIGO TÉCNICO · 01 / 18",titulo:"NF-e e DANFE no Novo Regime Tributário",html:`<p>Da formação do documento fiscal ao financeiro e à escrituração contábil — com <strong>NCM, CEST, CFOP, CST, cClassTrib, IBS e CBS</strong>.</p><div class="grid-2"><div class="box"><h3>Abrangência Técnica</h3><p>Regime Regular, Simples Nacional, validação XML/DANFE, conciliação financeira e CPCs aplicáveis.</p></div><div class="box"><h3>Objetivo do Guia</h3><p>Conectar ponta a ponta a emissão fiscal, o fluxo de caixa e os registros contábeis na transição tributária.</p></div></div>`},
+  {menu:"02 · Escopo e Premissas",tag:"01 · ESCOPO E PREMISSAS · 02 / 18",titulo:"O que este guia explica — e o que não presume",html:`<p>A Reforma do Consumo muda a tributação e os leiautes dos documentos eletrônicos, mas não elimina de uma só vez todos os tributos atuais.</p><div class="grid-2"><div class="box"><h3>Documento Fiscal Eletrônico</h3><p>A NF-e modelo 55 é o documento fiscal autorizado. O XML é o arquivo estruturado; o DANFE é sua representação auxiliar.</p></div><div class="box"><h3>Transição Tributária (2026)</h3><p>Início da implementação de IBS e CBS convivendo com ICMS, ISS, IPI, PIS e COFINS conforme cronograma legal.</p></div></div>`},
+  {menu:"03 · Fluxo de Emissão",tag:"02 · FLUXO DE EMISSÃO · 03 / 18",titulo:"Da operação à autorização da NF-e",html:`<div class="grid-2"><div class="box"><h3>1. Identifique a operação</h3><p>Venda, transferência, remessa, industrialização ou devolução definem o tratamento fiscal.</p></div><div class="box"><h3>2. Valide as partes</h3><p>CNPJ/CPF, IE, indicador de contribuinte, consumidor final e local de entrega.</p></div><div class="box"><h3>3. Classifique cada item</h3><p>NCM, CEST, GTIN, origem, CFOP, CST/CSOSN e cClassTrib de IBS/CBS.</p></div><div class="box"><h3>4 e 5. Transmita e guarde</h3><p>Valide o XML, transmita à SEFAZ, obtenha autorização e guarde XML + protocolos.</p></div></div>`},
+  {menu:"04 · Campos Fiscais",tag:"03 · CLASSIFICAÇÃO · 04 / 18",titulo:"NCM, CEST, CFOP e demais códigos",html:`<table><tr><th>Campo</th><th>Função</th><th>Cuidados</th></tr><tr><td><strong>NCM</strong></td><td>Classifica a mercadoria na nomenclatura fiscal.</td><td>Influencia IPI, II e IBS/CBS.</td></tr><tr><td><strong>CEST</strong></td><td>Identifica itens sujeitos à ST.</td><td>Conferir NCM e legislação estadual.</td></tr><tr><td><strong>CFOP</strong></td><td>Natureza da circulação e destino.</td><td>Escolher pela operação efetiva.</td></tr><tr><td><strong>CST / CSOSN</strong></td><td>Situação tributária do ICMS.</td><td>Não confundir com CST de IBS/CBS.</td></tr><tr><td><strong>cClassTrib</strong></td><td>Enquadramento de IBS/CBS.</td><td>Vincular à tabela oficial vigente.</td></tr></table>`},
+  {menu:"05 · CFOP na Prática",tag:"04 · CFOP NA PRÁTICA · 05 / 18",titulo:"Como raciocinar a escolha do CFOP",html:`<table><tr><th>Operação</th><th>CFOP</th><th>Uso Típico</th></tr><tr><td>Venda produção própria (interna)</td><td><strong>5.101</strong></td><td>Venda de produção do estabelecimento.</td></tr><tr><td>Venda mercadoria terceiros (interna)</td><td><strong>5.102</strong></td><td>Venda de mercadoria adquirida de terceiros.</td></tr><tr><td>Venda produção própria (interestadual)</td><td><strong>6.101</strong></td><td>Venda interestadual de produção própria.</td></tr><tr><td>Venda mercadoria terceiros (interestadual)</td><td><strong>6.102</strong></td><td>Venda interestadual de mercadoria de terceiros.</td></tr><tr><td>Compra para comercialização (interna)</td><td><strong>1.102</strong></td><td>Entrada para comercialização.</td></tr><tr><td>Devolução de compra (interna)</td><td><strong>5.202</strong></td><td>Devolução de compra para comercialização.</td></tr></table>`},
+  {menu:"06 · NCM e CEST",tag:"05 · NCM E CEST · 06 / 18",titulo:"NCM e CEST: classificação exige descrição",html:`<div class="grid-2"><div class="box"><h3>NCM — Cadastro Técnico</h3><p>Levantar composição, função, material e notas legais antes de atribuir o código.</p></div><div class="box"><h3>CEST — Avaliação de ST</h3><p>Conferir tabela CEST e convênios. A presença no cadastro não resolve isoladamente a incidência.</p></div><div class="box"><h3>Risco de Erro</h3><p>Tributo incorreto, rejeição documental, crédito indevido e passivos em auditoria.</p></div><div class="box"><h3>Controle Recomendado</h3><p>Ficha técnica do item, catálogo do fabricante e histórico de aprovação fiscal.</p></div></div>`},
+  {menu:"07 · XML e DANFE",tag:"06 · XML E DANFE · 07 / 18",titulo:"XML autorizado não é a mesma coisa que DANFE",html:`<div class="grid-2"><div class="box"><h3>XML da NF-e</h3><p>Documento fiscal eletrônico assinado e autorizado com itens, tributos e protocolo.</p></div><div class="box"><h3>DANFE</h3><p>Representação gráfica auxiliar para trânsito e consulta pela chave. Não substitui o XML.</p></div><div class="box"><h3>Conferência</h3><p>Comparar chave de acesso, partes, itens, tributos, totais e protocolo.</p></div><div class="box"><h3>Armazenamento</h3><p>Guardar XML e eventos pelo prazo legal com backup seguro.</p></div></div>`},  {menu:"08 · Novo Leiaute IBS/CBS",tag:"07 · NOVO LEIAUTE · 08 / 18",titulo:"Campos de IBS e CBS no documento fiscal",html:`<table><tr><th>Informação</th><th>Função</th><th>Controle</th></tr><tr><td><strong>CST IBS/CBS</strong></td><td>Situação tributária dos novos tributos.</td><td>Validar hipótese legal e tabela vigente.</td></tr><tr><td><strong>cClassTrib</strong></td><td>Enquadramento tributário da operação.</td><td>Relacionar com produto e fundamento legal.</td></tr><tr><td><strong>Base de Cálculo</strong></td><td>Valor sujeito à tributação.</td><td>Conferir exclusões e inclusões legais.</td></tr><tr><td><strong>Alíquotas e Valores</strong></td><td>Cálculo de IBS e CBS.</td><td>Não usar alíquota de teste como definitiva.</td></tr></table>`},
+  {menu:"09 · Tributos na Transição",tag:"08 · TRANSIÇÃO · 09 / 18",titulo:"O que convive durante a transição",html:`<table><tr><th>Tributo</th><th>Tratamento na Transição</th><th>O que Conferir</th></tr><tr><td><strong>ICMS / ISS</strong></td><td>Permanecem com redução gradual até substituição pelo IBS.</td><td>UF, município, benefícios, ST e DIFAL.</td></tr><tr><td><strong>IPI</strong></td><td>Tratamento próprio com preservação ZFM.</td><td>NCM, TIPI e equiparação industrial.</td></tr><tr><td><strong>PIS/COFINS</strong></td><td>Substituídos pela CBS conforme calendário.</td><td>Regime cumulativo/não cumulativo.</td></tr><tr><td><strong>IBS/CBS e IS</strong></td><td>Implantação gradual e incidência seletiva.</td><td>Leiautes, alíquotas e hipóteses legais.</td></tr></table>`},
+  {menu:"10 · Regime Regular",tag:"09 · REGIME REGULAR · 10 / 18",titulo:"Empresa no Regime Regular: visão da operação",html:`<div class="grid-2"><div class="box"><h3>Na Venda</h3><p>Determinar base e tratamento de ICMS/ISS, IPI, PIS/COFINS e IBS/CBS conforme período.</p></div><div class="box"><h3>Na Compra</h3><p>Verificar direito legal ao crédito. Destaque no documento não gera crédito automático.</p></div></div><div class="box" style="margin-top:12px;"><h3>Conciliação</h3><p>Conciliar XMLs, escriturações digitais, apurações e razão contábil segundo a LC 214/2025.</p></div>`},
+  {menu:"11 · Simples Nacional",tag:"10 · SIMPLES NACIONAL · 11 / 18",titulo:"Simples Nacional: cuidado com a escolha",html:`<div class="grid-2"><div class="box"><h3>Recolhimento no DAS</h3><p>Recolhe IBS/CBS no regime unificado com regras próprias de transferência de crédito.</p></div><div class="box"><h3>Opção pelo Regime Regular</h3><p>Pode apurar IBS/CBS no regime regular mantendo o Simples nos demais tributos. Exige simulação.</p></div></div><p style="margin-top:12px;"><strong>Atenção:</strong> CSOSN é código de ICMS e não substitui CST/cClassTrib de IBS/CBS.</p>`},
+  {menu:"12 · Exemplo Numérico",tag:"11 · EXEMPLO NUMÉRICO · 12 / 18",titulo:"Exemplo didático de venda e recebimento",html:`<p>Venda à vista de <strong>R$ 10.000,00</strong>, tributos segregados de <strong>R$ 1.000,00</strong> e líquido de <strong>R$ 9.000,00</strong>:</p><div class="grid-2"><div class="box"><h3>Conferência Fiscal: R$ 10.000</h3><p>A segregação financeira não altera a receita bruta contratual da operação.</p></div><div class="box"><h3>Conferência Financeira: R$ 9.000</h3><p>Conciliar valor líquido creditado com total da NF-e, tributo segregado e tarifas.</p></div></div>`},
+  {menu:"13 · Lançamentos na Venda",tag:"12 · CONTABILIDADE · 13 / 18",titulo:"Venda: lançamento contábil ilustrativo",html:`<table><tr><th>Débito (D)</th><th>Crédito (C)</th><th>Valor</th></tr><tr><td>Clientes / Contas a Receber</td><td>Receita Bruta de Vendas</td><td>R$ 10.000,00</td></tr><tr><td>Deduções / Tributos s/ Vendas</td><td>Tributos a Recolher</td><td>R$ 1.000,00</td></tr></table><div class="box" style="margin-top:12px;"><h3>Liquidação com Segregação</h3><p><strong>D – Bancos:</strong> R$ 9.000 | <strong>D – Tributos Liquidados:</strong> R$ 1.000 | <strong>C – Clientes:</strong> R$ 10.000.</p></div>`},
+  {menu:"14 · Compra e Créditos",tag:"13 · COMPRA E CRÉDITOS · 14 / 18",titulo:"Compra: estoque, fornecedor e tributos",html:`<p>Aquisição para revenda de <strong>R$ 5.000,00</strong> com <strong>R$ 500,00</strong> de tributos recuperáveis:</p><table><tr><th>Débito (D)</th><th>Crédito (C)</th><th>Valor</th></tr><tr><td>Estoques de Mercadorias</td><td>Fornecedores</td><td>R$ 4.500,00</td></tr><tr><td>Tributos a Recuperar</td><td>Fornecedores</td><td>R$ 500,00</td></tr></table><p style="margin-top:10px;"><strong>Sem direito ao crédito:</strong> tributo não recuperável compõe o custo do estoque conforme CPC 16.</p>`},
+  {menu:"15 · Simulador Simples x Regular",tag:"14 · COMPARATIVO INTERATIVO · 15 / 18",titulo:"Comparação Contábil e Fiscal",renderExtra:true},  {menu:"16 · CPCs Aplicáveis",tag:"15 · NORMAS CONTÁBEIS · 16 / 18",titulo:"Quais CPCs acompanham o ciclo da NF-e?",html:`<table><tr><th>Pronunciamento</th><th>Aplicação Prática</th></tr><tr><td><strong>CPC 00 (R2)</strong></td><td>Estrutura conceitual, ativo, passivo, receita e despesa.</td></tr><tr><td><strong>CPC 16 (R1)</strong></td><td>Custo de estoques e tributos não recuperáveis.</td></tr><tr><td><strong>CPC 26 (R1)</strong></td><td>Apresentação e divulgação nas demonstrações.</td></tr><tr><td><strong>CPC 27 & CPC 25</strong></td><td>Imobilizado adquirido e provisões/contingências.</td></tr><tr><td><strong>CPC 47 & CPC 48</strong></td><td>Receita de contrato e instrumentos financeiros/recebíveis.</td></tr></table>`},
+  {menu:"17 · Estudo de Caso",tag:"16 · ESTUDO DE CASO · 17 / 18",titulo:"Estudo de caso: comércio varejista (R$ 10.000)",html:`<div class="grid-2"><div class="box"><h3>1. Fiscal</h3><p>NCM técnico, CEST/ST, CFOP 5.102, CST/CSOSN e cClassTrib de IBS/CBS.</p></div><div class="box"><h3>2. Documental</h3><p>XML validado, transmitido e autorizado pela SEFAZ + DANFE correspondente.</p></div><div class="box"><h3>3. Financeiro</h3><p>Conciliação de bruto, taxas, tributo segregado e líquido pela chave.</p></div><div class="box"><h3>4. Contábil</h3><p>Receita (CPC 47), CMV/Estoque (CPC 16) e recebível (CPC 48).</p></div></div>`},
+  {menu:"18 · Checklist e Fontes",tag:"17 & 18 · FECHAMENTO · 18 / 18",titulo:"Checklist de Fechamento & Fontes Oficiais",renderChecklist:true}
+];
+function montarMenu(){document.getElementById('menuLateral').innerHTML=slides.map((s,i)=>`<button class="nav-item ${i===slideAtual?'active':''}" onclick="irParaSlide(${i})">${s.menu}</button>`).join('');}
+function renderizar(){
+  montarMenu(); const s=slides[slideAtual], c=document.getElementById('slideContainer');
+  let h=`<span class="tag">${s.tag}</span><h2>${s.titulo}</h2>`;
+  if(s.renderExtra){
+    const r=regimeSelecionado==='regular';
+    h+=`<div class="tabs"><button class="tab-btn ${r?'active':''}" onclick="setRegime('regular')">🏢 Regime Regular</button><button class="tab-btn ${!r?'active':''}" onclick="setRegime('simples')">🏪 Simples Nacional</button></div><div class="grid-2"><div class="box"><h3>Documento e Tributos Legados</h3><p>${r?'NF-e com CSTs normais; ICMS estadual e PIS/COFINS cumulativo ou não cumulativo.':'NF-e com CSOSN para ICMS; recolhimento unificado no DAS salvo exceções legais.'}</p></div><div class="box"><h3>IBS/CBS e Créditos</h3><p>${r?'Apuração regular com apropriação e transferência integral de créditos admitidos na LC 214/2025.':'Dentro do Simples ou opção pelo regime regular de IBS/CBS; crédito limitado às regras do Simples.'}</p></div></div>`;
+  } else if(s.renderChecklist){
+    const m=checklistState.filter(Boolean).length;
+    h+=`<p>Marque os controles concluídos (${m}/${checklistItens.length}):</p>`+checklistItens.map((it,i)=>`<label class="check-item"><input type="checkbox" ${checklistState[i]?'checked':''} onchange="toggleCheck(${i})"><span>${it}</span></label>`).join('')+`<p style="font-size:12px;color:#94a3b8;margin-top:8px;"><strong>Fontes:</strong> Portal Nacional da NF-e, LC nº 214/2025, Portal do Simples Nacional, CONFAZ/SEFAZ e CPC.</p>`;
+  } else { h+=s.html; }
+  c.innerHTML=h;
+  document.getElementById('contador').innerText=`${slideAtual+1} / ${slides.length}`;
+  document.getElementById('progressBar').style.width=`${((slideAtual+1)/slides.length)*100}%`;
+}
+function irParaSlide(i){pararAudio();slideAtual=i;renderizar();}
+function setRegime(r){regimeSelecionado=r;renderizar();}
+function toggleCheck(i){checklistState[i]=!checklistState[i];renderizar();}
+function mudarSlide(d){pararAudio();slideAtual=Math.max(0,Math.min(slides.length-1,slideAtual+d));renderizar();}
+function lerSlide(){pararAudio();const f=new SpeechSynthesisUtterance(document.getElementById('slideContainer').innerText);f.lang='pt-BR';f.rate=velocidade;window.speechSynthesis.speak(f);}
+function pausarRetomar(){if(window.speechSynthesis.paused)window.speechSynthesis.resume();else if(window.speechSynthesis.speaking)window.speechSynthesis.pause();}
+function pararAudio(){window.speechSynthesis.cancel();}
+function alternarVelocidade(){velocidade=velocidade===1.0?1.25:velocidade===1.25?1.5:1.0;document.getElementById('btnVel').innerText=`⚡ ${velocidade.toFixed(2).replace('.00','.0')}x`;}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')mudarSlide(1);if(e.key==='ArrowLeft')mudarSlide(-1);});
+renderizar();
+</script>
+</body>
+</html>
